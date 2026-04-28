@@ -231,7 +231,8 @@ class _QuizEditorScreenState extends State<QuizEditorScreen> {
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(12),
                                 ),
-                                child: ListTile(\n                                  title: Text(
+                                child: ListTile(
+                                  title: Text(
                                     question.text,
                                     style: const TextStyle(color: Colors.white),
                                   ),

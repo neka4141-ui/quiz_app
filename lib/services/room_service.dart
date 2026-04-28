@@ -2,7 +2,6 @@ import 'dart:async';
 import 'package:firebase_database/firebase_database.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:quiz_app/models/room.dart';
-import 'package:quiz_app/models/player.dart';
 
 class RoomService {
   final FirebaseDatabase _rtdb = FirebaseDatabase.instance;

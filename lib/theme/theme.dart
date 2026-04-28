@@ -1,6 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+const Color vibrantPurple = Color(0xFF6C63FF);
+const Color vibrantCyan = Color(0xFF00D2FF);
+const Color cardSurface = Color(0xFF1A1A2E);
+const Color cardBorder = Color(0xFF2A2A4A);
+const Color darkBackground = Color(0xFF0F0F1A);
+const Color successColor = Color(0xFF00E676);
+const Color errorColor = Color(0xFFFF5252);
+const Color warningColor = Color(0xFFFFAB40);
+
 class QuizTheme {
   static const Color primaryDark = Color(0xFF0F0F1A);
   static const Color vibrantPurple = Color(0xFF6C63FF);

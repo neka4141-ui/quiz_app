@@ -1,14 +1,13 @@
 {
   "project_info": {
-    "project_number": "YOUR_PROJECT_NUMBER",
-    "firebase_url": "https://YOUR_PROJECT.firebaseio.com",
-    "project_id": "YOUR_PROJECT_ID",
-    "storage_bucket": "YOUR_PROJECT.appspot.com"
+    "project_number": "274599158949",
+    "project_id": "quiz-app-5a152",
+    "storage_bucket": "quiz-app-5a152.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:YOUR_PROJECT_NUMBER:android:YOUR_CLIENT_ID",
+        "mobilesdk_app_id": "1:274599158949:android:a7c6cb786e04f233be594c",
         "android_client_info": {
           "package_name": "com.example.quiz_app"
         }
@@ -16,7 +15,7 @@
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "YOUR_ANDROID_API_KEY"
+          "current_key": "AIzaSyBZImylIpKrxZ3xJdKveqvI3bnEgNslg58"
         }
       ],
       "services": {

@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:quiz_app/models/quiz.dart';
 import 'package:quiz_app/models/question.dart';
+import 'package:quiz_app/models/room.dart';
 
 class FirestoreService {
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;

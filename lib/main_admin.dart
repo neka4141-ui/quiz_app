@@ -8,7 +8,20 @@ import 'package:quiz_app/screens/admin_login.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp();
+
+  // Инициализируем Firebase с опциями из твоего конфига
+  await Firebase.initializeApp(
+    options: const FirebaseOptions(
+      apiKey: "AIzaSyDF05XyqmMt66KeVd5oMaGSkFHhRx7M41c",
+      authDomain: "quiz-app-5a152.firebaseapp.com",
+      projectId: "quiz-app-5a152",
+      storageBucket: "quiz-app-5a152.firebasestorage.app",
+      messagingSenderId: "274599158949",
+      appId: "1:274599158949:web:c4d428aa7586dd9fbe594c",
+      measurementId: "G-SG43P932W4",
+    ),
+  );
+
   runApp(const AdminApp());
 }
 
@@ -25,19 +38,9 @@ class AdminApp extends StatelessWidget {
         home: const AdminGate(),
         debugShowCheckedModeBanner: false,
         routes: {
-          '/admin': (context) => const AdminDashboard(),
-          '/admin/login': (context) => const AdminLoginScreen(),
+          '/admin': (context) => AdminDashboardScreen(),
+          '/admin/login': (context) => AdminLoginScreen(),
         },
-        pageTransitionsTheme: const PageTransitionsTheme(
-          builders: {
-            TargetPlatform.android: FadeScalePageTransitionsBuilder(),
-            TargetPlatform.iOS: FadeScalePageTransitionsBuilder(),
-            TargetPlatform.macOS: FadeScalePageTransitionsBuilder(),
-            TargetPlatform.windows: FadeScalePageTransitionsBuilder(),
-            TargetPlatform.linux: FadeScalePageTransitionsBuilder(),
-            TargetPlatform.web: FadeScalePageTransitionsBuilder(),
-          },
-        ),
       ),
     );
   }
@@ -77,29 +80,6 @@ class _AdminGateState extends State<AdminGate> {
         ),
       );
     }
-    return _isAuthenticated ? const AdminDashboard() : const AdminLoginScreen();
-  }
-}
-
-class FadeScalePageTransitionsBuilder extends PageTransitionsBuilder {
-  const FadeScalePageTransitionsBuilder();
-
-  @override
-  Widget buildTransitions<T>(
-    PageRoute<T> route,
-    BuildContext context,
-    Animation<double> animation,
-    Animation<double> secondaryAnimation,
-    Widget child,
-  ) {
-    return FadeTransition(
-      opacity: animation,
-      child: ScaleTransition(
-        scale: Tween<double>(begin: 0.95, end: 1.0).animate(
-          CurvedAnimation(parent: animation, curve: Curves.easeOut),
-        ),
-        child: child,
-      ),
-    );
+    return _isAuthenticated ? AdminDashboardScreen() : AdminLoginScreen();
   }
 }
