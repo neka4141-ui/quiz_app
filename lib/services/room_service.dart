@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:firebase_database/firebase_database.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:quiz_app/models/room.dart';
@@ -65,7 +66,7 @@ class RoomService {
         'score': player.score,
         'isOnline': true,
         'joinedAt': Timestamp.fromDate(player.joinedAt),
-      });
+      }, SetOptions(merge: true));
     } catch (e) {
       throw Exception('Failed to join room: $e');
     }
@@ -102,7 +103,7 @@ class RoomService {
         'currentQuestionIndex': firstQuestionIndex,
         'serverTimestamp': ServerValue.timestamp,
         'questionStartTime': ServerValue.timestamp,
-        'questionTimeLimit': 30, // Default 30 seconds
+        'questionTimeLimit': 30,
       });
     } catch (e) {
       throw Exception('Failed to start game: $e');
@@ -188,14 +189,42 @@ class RoomService {
   int calculateRemainingTime(dynamic serverStartTime, int timeLimitSeconds) {
     if (serverStartTime == null) return timeLimitSeconds;
 
-    final startTimeMs = serverStartTime is int
-        ? serverStartTime
-        : (serverStartTime as Map)['.sv'] == 'timestamp'
-            ? DateTime.now().millisecondsSinceEpoch
-            : serverStartTime;
+    int startTimeMs;
+    if (serverStartTime is int) {
+      startTimeMs = serverStartTime;
+    } else if (serverStartTime is Map) {
+      // Handle Firebase ServerValue.timestamp placeholder
+      startTimeMs = DateTime.now().millisecondsSinceEpoch;
+    } else {
+      startTimeMs = DateTime.now().millisecondsSinceEpoch;
+    }
 
     final elapsed = DateTime.now().millisecondsSinceEpoch - startTimeMs;
     final remaining = (timeLimitSeconds * 1000) - elapsed;
     return (remaining / 1000).ceil().clamp(0, timeLimitSeconds);
+  }
+
+  // Get player score
+  Future<int> getPlayerScore(String code, String playerId) async {
+    try {
+      final doc = await _firestore.collection('rooms').doc(code).collection('players').doc(playerId).get();
+      if (doc.exists) {
+        return (doc.data()?['score'] as num?)?.toInt() ?? 0;
+      }
+      return 0;
+    } catch (e) {
+      return 0;
+    }
+  }
+
+  // Update player score
+  Future<void> updatePlayerScore(String code, String playerId, int score) async {
+    try {
+      await _firestore.collection('rooms').doc(code).collection('players').doc(playerId).update({
+        'score': score,
+      });
+    } catch (e) {
+      throw Exception('Failed to update player score: $e');
+    }
   }
 }

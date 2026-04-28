@@ -5,6 +5,13 @@ import 'package:quiz_app/theme/theme.dart';
 import 'package:quiz_app/services/room_service.dart';
 import 'package:quiz_app/services/firestore_service.dart';
 import 'package:quiz_app/screens/home_screen.dart';
+import 'package:quiz_app/screens/player_join_screen.dart';
+import 'package:quiz_app/screens/player_lobby_screen.dart';
+import 'package:quiz_app/screens/question_screen.dart';
+import 'package:quiz_app/screens/answer_reveal_screen.dart';
+import 'package:quiz_app/screens/scoreboard_screen.dart';
+import 'package:quiz_app/screens/final_results_screen.dart';
+import 'package:quiz_app/screens/host_lobby_screen.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -27,40 +34,108 @@ class QuizApp extends StatelessWidget {
         theme: QuizTheme.darkTheme,
         home: const HomeScreen(),
         debugShowCheckedModeBanner: false,
-        pageTransitionsTheme: const PageTransitionsTheme(
-          builders: {
-            TargetPlatform.android: FadeScalePageTransitionsBuilder(),
-            TargetPlatform.iOS: FadeScalePageTransitionsBuilder(),
-            TargetPlatform.macOS: FadeScalePageTransitionsBuilder(),
-            TargetPlatform.windows: FadeScalePageTransitionsBuilder(),
-            TargetPlatform.linux: FadeScalePageTransitionsBuilder(),
-            TargetPlatform.web: FadeScalePageTransitionsBuilder(),
-          },
-        ),
+        onGenerateRoute: (settings) {
+          switch (settings.name) {
+            case '/player_join':
+              return _buildFadeRoute(
+                context,
+                const PlayerJoinScreen(),
+              );
+            case '/player_lobby':
+              final args = settings.arguments as Map<String, String>?;
+              return _buildFadeRoute(
+                context,
+                PlayerLobbyScreen(
+                  roomCode: args?['roomCode'] ?? '',
+                  playerId: args?['playerId'] ?? '',
+                  playerName: args?['playerName'] ?? '',
+                ),
+              );
+            case '/question':
+              final args = settings.arguments as Map<String, String>?;
+              return _buildFadeRoute(
+                context,
+                QuestionScreen(
+                  roomCode: args?['roomCode'] ?? '',
+                  playerId: args?['playerId'] ?? '',
+                  playerName: args?['playerName'] ?? '',
+                  isHost: false,
+                ),
+              );
+            case '/host_question':
+              final args = settings.arguments as Map<String, String>?;
+              return _buildFadeRoute(
+                context,
+                QuestionScreen(
+                  roomCode: args?['roomCode'] ?? '',
+                  playerId: args?['playerId'] ?? '',
+                  playerName: args?['playerName'] ?? '',
+                  isHost: true,
+                ),
+              );
+            case '/host_lobby':
+              final args = settings.arguments as Map<String, dynamic>?;
+              return _buildFadeRoute(
+                context,
+                HostLobbyScreen(roomCode: args?['roomCode'] ?? ''),
+              );
+            case '/answer_reveal':
+              return _buildFadeRoute(
+                context,
+                const AnswerRevealScreen(
+                  question: Question(
+                    id: '',
+                    text: '',
+                    type: 'multiple_choice',
+                    options: [],
+                    correctAnswer: '',
+                    timeLimitSeconds: 30,
+                  ),
+                  selectedAnswer: '',
+                  isCorrect: false,
+                  onNext: null,
+                ),
+              );
+            case '/scoreboard':
+              final args = settings.arguments as Map<String, String>?;
+              return _buildFadeRoute(
+                context,
+                ScoreboardScreen(
+                  roomCode: args?['roomCode'] ?? '',
+                  playerId: args?['playerId'] ?? '',
+                ),
+              );
+            case '/final_results':
+              final args = settings.arguments as Map<String, String>?;
+              return _buildFadeRoute(
+                context,
+                FinalResultsScreen(
+                  roomCode: args?['roomCode'] ?? '',
+                  playerId: args?['playerId'] ?? '',
+                ),
+              );
+            default:
+              return _buildFadeRoute(context, const HomeScreen());
+          }
+        },
       ),
     );
   }
-}
 
-class FadeScalePageTransitionsBuilder extends PageTransitionsBuilder {
-  const FadeScalePageTransitionsBuilder();
-
-  @override
-  Widget buildTransitions<T>(
-    PageRoute<T> route,
-    BuildContext context,
-    Animation<double> animation,
-    Animation<double> secondaryAnimation,
-    Widget child,
-  ) {
-    return FadeTransition(
-      opacity: animation,
-      child: ScaleTransition(
-        scale: Tween<double>(begin: 0.95, end: 1.0).animate(
-          CurvedAnimation(parent: animation, curve: Curves.easeOut),
-        ),
-        child: child,
-      ),
+  Route<dynamic> _buildFadeRoute(BuildContext context, Widget child) {
+    return PageRouteBuilder(
+      pageBuilder: (context, animation, secondaryAnimation) => child,
+      transitionsBuilder: (context, animation, secondaryAnimation, child) {
+        return FadeTransition(
+          opacity: animation,
+          child: ScaleTransition(
+            scale: Tween<double>(begin: 0.95, end: 1.0).animate(
+              CurvedAnimation(parent: animation, curve: Curves.easeOut),
+            ),
+            child: child,
+          ),
+        );
+      },
     );
   }
 }
